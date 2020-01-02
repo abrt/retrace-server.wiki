@@ -1,4 +1,4 @@
-### If you want to deploy retrace server for testing purposes, please skip to [Deploying Testing Retrace Server](DEPLOYING.md#deploying-testing-retrace-server)
+### If you want to deploy retrace server for testing purposes, please skip to [Deploying Testing Retrace Server](#deploying-testing-retrace-server)
 ***
 
 # Deploying Retrace Server
@@ -14,7 +14,7 @@
 
         $ ./autogen.sh sysdeps --install-dnf
 
-    The dependency installer gets the data from [the rpm spec file](retrace-server.spec.in)
+    The dependency installer gets the data from [the rpm spec file](https://github.com/abrt/retrace-server/blob/master/retrace-server.spec.in)
 
 2. Build from source
 
@@ -35,8 +35,9 @@
         If you need to add another distribution, another repository or new url for
         mirror do it in /usr/share/retrace-server/plugins/distribution.py. To
         learn more about writing plugins please read
-        [Plugin section in README](README.md#plugins)
-   2. Run reposync
+        [Plugin section in README](https://github.com/abrt/retrace-server/blob/master/README.md#plugins)
+   
+	2. Run reposync
         To download packages from repository run (must run as `retrace` user):
 
             $ sudo -u retrace retrace-server-reposync distribution version architecture
@@ -45,12 +46,13 @@
         this command on all combinations of distribution version and architecture
         always when new packages or new versions are releases. Therefore it is
         recommended to set this into cron.
-   3. Open port 443
+   
+	3. Open port `443`
 
         To enable communication via https you have to open port 443. You can do so
         by running these commands:
 
-        Open port 443 in the firewall
+        Open port `443` in the firewall
 
             # firewall-cmd --permanent --zone=public --add-service=https
 
@@ -62,11 +64,11 @@
 
             # firewall-cmd --zone=public --list-ports
 
-   4. Restart httpd
+   4. Restart `httpd`
 
-            # service httpd restart
+            # systemctl restart httpd
 
-   5. Disable SELinux
+   5. Disable `SELinux`
 
             # setenforce 0
 
@@ -100,7 +102,7 @@ When deploying retrace server only for testing purposes, you don't want to
 have all packages from all repositories. You only need some packages, so you
 can retrace one or two coredumps. In this section a simple tutorial is written
 how to deploy such a server. Each point corresponds with point from section
-[Deploying Retrace Server](DEPLOYING.md#deploying-retrace-server).
+[Deploying Retrace Server](#deploying-retrace-server).
 
 1. Install dependencies
 
@@ -160,11 +162,11 @@ how to deploy such a server. Each point corresponds with point from section
 
         `$ sudo -u retrace retrace-server-reposync local 25 x86_64`
 
-   3. Open port 443
+   3. Open port `443`
 
         There is no change when deploying real and testing retrace server.
 
-   4. Restart httpd
+   4. Restart `httpd`
 
         There is no change when deploying real and testing retrace server.
 
@@ -178,10 +180,10 @@ how to deploy such a server. Each point corresponds with point from section
     normally. Only difference would be, that you cannot update just any coredump.
     The package from which the crashing app comes must be in your repository.
     You can download it later and run `reposync` again and you should be good
-    to go. And do not forget, your release is now called `Local release 25 (Twenty five)`.
+    to go. And do not forget, your release is now called `Local release 31 (Thirty one)`.
 
 
-##Most often problems mainly when testing retrace server deployed
+## Most often problems mainly when testing retrace server deployed
 
 * Submitting coredump via manager from local folder and retrace server cannot find it
 
