@@ -118,16 +118,18 @@ how to deploy such a server. Each point corresponds with point from section
 
         This is **the main difference**. Since you don't want to have all
         packages from fedora, you should **NOT** run commands like
-
+		     ```
             $ retrace-server-reposync fedora version architecture
-
+            ```
         You only need a few packages (and their dependencies). Therefore you should
         create a local repository, download only necessary packages there and
         tell retrace-server that this is your repository. Here is how you can do it.
 
         1. Create a new folder and call it for example `local_repo`
 
-            `$ mkdir /var/tmp/local_repo`
+            ```
+			 $ mkdir /var/tmp/local_repo
+            ```
 
         2. Now you have to download packages into that folder. If you have yours
         coredump, find out which package it comes from - it will be later marked
@@ -160,7 +162,9 @@ how to deploy such a server. Each point corresponds with point from section
                ]
    2. Run reposync
 
-        `$ sudo -u retrace retrace-server-reposync local 25 x86_64`
+		```
+		$ sudo -u retrace retrace-server-reposync local 31 x86_64
+		```
 
    3. Open port `443`
 
@@ -182,8 +186,8 @@ how to deploy such a server. Each point corresponds with point from section
     You can download it later and run `reposync` again and you should be good
     to go. And do not forget, your release is now called `Local release 31 (Thirty one)`.
 
-
-## Most often problems mainly when testing retrace server deployed
+***
+## Most common problems when testing deployed retrace-server 
 
 * Submitting coredump via manager from local folder and retrace server cannot find it
 
