@@ -9,7 +9,7 @@
 4. Run `git push <remote>` and `git push <remote> <new-version>`
 5. Publish a new release for the tag in https://github.com/abrt/retrace-server/releases/new
 6. Packit-as-a-Service should create a PR in dist-git (https://src.fedoraproject.org/rpms/retrace-server) for all active branches, review and merge them
-7. Build packages for Fedora and EPEL:  
+7. Build packages for Fedora and EPEL (note that this command requires Kerberos authentication):  
     `$ packit build --dist-git-branch epel8,f31,f32,master` (update branch names as needed)
 8. Create an update in Bodhi:  
     `$ packit create-update --dist-git-branch epel8,f31,f32,master …` (update branch names and pass other arguments as needed, e.g. `--update-notes` and `--update-type`)
